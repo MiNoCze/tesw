@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+  <xs:element name="prodej">
+	<xs:complexType>
+	  <xs:sequence>
+		<xs:element name="polozka" maxOccurs="unbounded" minOccurs="0">
+		  <xs:complexType>
+			<xs:sequence>
+			  <xs:element name="vyrobce">
+				<xs:complexType>
+				  <xs:sequence>
+					<xs:element name="znacka" type="xs:string"/>
+					<xs:element name="model" type="xs:string"/>
+				  </xs:sequence>
+				</xs:complexType>
+			  </xs:element>
+			  <xs:element name="datum" type="datumType"/>
+			  <xs:element name="cena" type="cenaType"/>
+			  <xs:element name="dph" type="xs:integer"/>
+			</xs:sequence>
+		  </xs:complexType>
+		</xs:element>
+	  </xs:sequence>
+	</xs:complexType>
+  </xs:element>
+
+  <xs:simpleType name="datumType">
+	<xs:restriction base="xs:string">
+	  <!-- formát: d.m.yyyy nebo dd.mm.yyyy -->
+	  <xs:pattern value="[0-9]{1,2}\.[0-9]{1,2}\.[0-9]{4}"/>
+	</xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="cenaType">
+	<xs:restriction base="xs:string">
+	  <!-- příklad: 500.000,- nebo 210.000,- -->
+	  <xs:pattern value="[0-9]{1,3}(\.[0-9]{3})*,-"/>
+	</xs:restriction>
+  </xs:simpleType>
+
+</xs:schema>

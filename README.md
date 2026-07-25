@@ -12,6 +12,22 @@ Použité promty:
 
 Po vytvoření souboru, byl z důvodu vylepšení návrhu, element "model" přejmenován na "nazev" a element "vyrobce" na "model".
 
+# CoreClassLibrary
+
+Obsahuje entity a databázový kontext.
+
+> https://learn.microsoft.com/cs-cz/ef/
+
+> https://www.itnetwork.cz/csharp/efc
+
+# CoreTestProject
+
+Jednotkové testy využívající xUnit a In-Memory databázi.
+
+# TeswWpfApp
+
+Uživatelské rozhraní pro výběr souboru a zobrazení stavu.
+
 # UML
 
 Pro uml diagramy byl použit nástroj PlantUML, který má rozšíření pro Visual Studio.

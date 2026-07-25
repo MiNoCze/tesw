@@ -7,11 +7,11 @@
 		<xs:element name="polozka" maxOccurs="unbounded" minOccurs="0">
 		  <xs:complexType>
 			<xs:sequence>
-			  <xs:element name="vyrobce">
+			  <xs:element name="model">
 				<xs:complexType>
 				  <xs:sequence>
 					<xs:element name="znacka" type="xs:string"/>
-					<xs:element name="model" type="xs:string"/>
+					<xs:element name="nazev" type="xs:string"/>
 				  </xs:sequence>
 				</xs:complexType>
 			  </xs:element>

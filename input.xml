@@ -2,118 +2,118 @@
 <prodej xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	   xsi:noNamespaceSchemaLocation="input.xsd">
 	<polozka>
-		<vyrobce>
+		<model>
 			<znacka>Škoda</znacka>
-			<model>Oktávia</model>
-		</vyrobce>
+			<nazev>Oktávia</nazev>
+		</model>
 		<datum>2.12.2010</datum>
 		<cena>500.000,-</cena>
 		<dph>20</dph>
 	</polozka>
 	<polozka>
-		<vyrobce>
+		<model>
 			<znacka>Škoda</znacka>
-			<model>Felicia</model>
-		</vyrobce>
+			<nazev>Felicia</nazev>
+		</model>
 		<datum>3.12.2000</datum>
 		<cena>210.000,-</cena>
 		<dph>20</dph>
 	</polozka>
 	<polozka>
-		<vyrobce>
+		<model>
 			<znacka>Škoda</znacka>
-			<model>Fabia</model>
-		</vyrobce>
+			<nazev>Fabia</nazev>
+		</model>
 		<datum>4.12.2010</datum>
 		<cena>350.000,-</cena>
 		<dph>20</dph>
 	</polozka>
 	<polozka>
-		<vyrobce>
+		<model>
 			<znacka>Škoda</znacka>
-			<model>Oktávia</model>
-		</vyrobce>
+			<nazev>Oktávia</nazev>
+		</model>
 		<datum>4.12.2010</datum>
 		<cena>500.000,-</cena>
 		<dph>20</dph>
 	</polozka>
 	<polozka>
-		<vyrobce>
+		<model>
 			<znacka>Škoda</znacka>
-			<model>Oktávia</model>
-		</vyrobce>
+			<nazev>Oktávia</nazev>
+		</model>
 		<datum>5.12.2010</datum>
 		<cena>500.000,-</cena>
 		<dph>20</dph>
 	</polozka>
 	<polozka>
-		<vyrobce>
+		<model>
 			<znacka>Škoda</znacka>
-			<model>Fabia</model>
-		</vyrobce>
+			<nazev>Fabia</nazev>
+		</model>
 		<datum>5.12.2010</datum>
 		<cena>350.000,-</cena>
 		<dph>20</dph>
 	</polozka>
 	<polozka>
-		<vyrobce>
+		<model>
 			<znacka>Škoda</znacka>
-			<model>Fabia</model>
-		</vyrobce>
+			<nazev>Fabia</nazev>
+		</model>
 		<datum>6.12.2010</datum>
 		<cena>350.000,-</cena>
 		<dph>20</dph>
 	</polozka>
 	<polozka>
-		<vyrobce>
+		<model>
 			<znacka>Škoda</znacka>
-			<model>Forman</model>
-		</vyrobce>
+			<nazev>Forman</nazev>
+		</model>
 		<datum>4.12.2000</datum>
 		<cena>100.000,-</cena>
 		<dph>19</dph>
 	</polozka>
 	<polozka>
-		<vyrobce>
+		<model>
 			<znacka>Škoda</znacka>
-			<model>Favorit</model>
-		</vyrobce>
+			<nazev>Favorit</nazev>
+		</model>
 		<datum>5.12.2000</datum>
 		<cena>80.000,-</cena>
 		<dph>19</dph>
 	</polozka>
 	<polozka>
-		<vyrobce>
+		<model>
 			<znacka>Škoda</znacka>
-			<model>Forman</model>
-		</vyrobce>
+			<nazev>Forman</nazev>
+		</model>
 		<datum>6.12.2000</datum>
 		<cena>100.000,-</cena>
 		<dph>19</dph>
 	</polozka>
 	<polozka>
-		<vyrobce>
+		<model>
 			<znacka>Škoda</znacka>
-			<model>Felicia</model>
-		</vyrobce>
+			<nazev>Felicia</nazev>
+		</model>
 		<datum>3.12.2000</datum>
 		<cena>210.000,-</cena>
 		<dph>19</dph>
 	</polozka>
 	<polozka>
-		<vyrobce>
+		<model>
 			<znacka>Škoda</znacka>
-			<model>Felicia</model>
-		</vyrobce>
+			<nazev>Felicia</nazev>
+		</model>
 		<datum>2.12.2000</datum>
 		<cena>210.000,-</cena>
 		<dph>19</dph>
 	</polozka>
 	<polozka>
-		<vyrobce>
+		<model>
 			<znacka>Škoda</znacka>
-			<model>Oktávia</model>
-		</vyrobce>
+			<nazev>Oktávia</nazev>
+		</model>
 		<datum>7.12.2010</datum>
 		<cena>500.000,-</cena>
 		<dph>20</dph>

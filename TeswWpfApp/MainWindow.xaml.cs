@@ -1,24 +1,37 @@
-﻿using System.Text;
+﻿using Microsoft.Win32;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace TeswWpfApp
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         public MainWindow()
         {
             InitializeComponent();
+        }
+
+        private void VybratSouborButton_Click(object sender, RoutedEventArgs e)
+        {
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                Filter = "XML soubory (*.xml)|*.xml|Všechny soubory (*.*)|*.*",
+                Title = "Vyberte XML soubor prodejů"
+            };
+
+            if (openFileDialog.ShowDialog() == true)
+            {
+                SouborCestaTextBlock.Text = System.IO.Path.GetFileName(openFileDialog.FileName);
+                StatusTextBlock.Text = "Zpracovávám data...";
+                try
+                {
+                    // TODO: Implementace logiky pro zpracování XML souboru a uložení dat do databáze.
+                    StatusTextBlock.Text = "Import byl úspěšně dokončen.";
+                }
+                catch (Exception ex)
+                {
+                    StatusTextBlock.Text = "Chyba při importu.";
+                }
+            }
         }
     }
 }

@@ -1,5 +1,11 @@
 <Solution>
+  <Folder Name="/Položky řešení/">
+    <File Path="input.xml" />
+    <File Path="input.xsd" />
+    <File Path="README.md" />
+  </Folder>
   <Project Path="CoreClassLibrary/CoreClassLibrary.csproj" />
   <Project Path="CoreTestProject/CoreTestProject.csproj" Id="e1310837-e96f-4d11-b0c5-a29aa7258a38" />
   <Project Path="TeswWpfApp/TeswWpfApp.csproj" />
+  <Project Path="UmlProject/UmlProject.csproj" Id="f92a21b0-b28b-42c7-9b94-2b0197ca5c02" />
 </Solution>

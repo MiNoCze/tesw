@@ -1,0 +1,13 @@
+@startuml
+@startsalt
+
+{+
+	Import prodejních dat z XML:
+	-- | --
+	[ Vyberte XML soubor prodejů ] | "Žádný soubor nevybrán."
+	-- | --
+	Stav: Připraven k importu.
+}
+
+@endsalt
+@enduml

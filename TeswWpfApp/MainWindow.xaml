@@ -4,9 +4,24 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:TeswWpfApp"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="Evidence prodejů" Height="450" Width="800" WindowStartupLocation="CenterScreen">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
+        <TextBlock Grid.Row="0" Text="Import prodejních dat z XML:" FontWeight="Bold" Margin="10"/>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="10">
+            <Button Content="Vybrat XML soubor" Width="150" Height="35" Click="VybratSouborButton_Click" Background="DarkBlue" Foreground="White" FontWeight="Bold"/>
+            <TextBlock x:Name="SouborCestaTextBlock" Text="Žádný soubor nevybrán." VerticalAlignment="Center" Margin="15,0,0,0" Foreground="Gray"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" VerticalAlignment="Bottom">
+            <TextBlock Text="Stav:" Margin="0,0,10,0" />
+            <TextBlock x:Name="StatusTextBlock" Text="Připraven k importu." />
+        </StackPanel>
     </Grid>
 </Window>

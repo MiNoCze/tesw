@@ -10,6 +10,10 @@ namespace CoreClassLibrary.DbContexts
         public DbSet<Datum> Data { get; set; }
         public DbSet<Polozka> Polozky { get; set; }
 
+        public ProdejDbContext() : base()
+        {
+        }
+
         public ProdejDbContext(DbContextOptions options) : base(options)
         {
         }

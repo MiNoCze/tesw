@@ -34,6 +34,8 @@
   </PropertyGroup>
   <ItemGroup>
     <None Include="App.config" />
+    <None Include="Diagrams\Api.mdpuml" />
+    <None Include="Diagrams\Api.pdf" />
     <None Include="Diagrams\Database.mdpuml" />
     <None Include="Diagrams\Database.pdf" />
     <None Include="Diagrams\Wireframe.mdpuml" />

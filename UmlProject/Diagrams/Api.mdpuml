@@ -1,0 +1,16 @@
+﻿@startuml
+
+interface CoreApi {
+	+string ImportujXml(string filePath)
+}
+
+note top of CoreApi
+	Definuje rozhranní mezi frontendem a backendem.
+end note
+
+note right of CoreApi::ImportujXml
+	Pársuje XML, čistí specifické formáty (např. 500.000,- na 500000) a ukládá data. 
+	Vrací informační zprávu o průběhu importu.
+end note
+
+@enduml

@@ -1,4 +1,5 @@
-﻿using Microsoft.Win32;
+﻿using CoreClassLibrary.Services;
+using Microsoft.Win32;
 using System.Windows;
 
 namespace TeswWpfApp
@@ -24,10 +25,11 @@ namespace TeswWpfApp
                 StatusTextBlock.Text = "Zpracovávám data...";
                 try
                 {
-                    // TODO: Implementace logiky pro zpracování XML souboru a uložení dat do databáze.
-                    StatusTextBlock.Text = "Import byl úspěšně dokončen.";
+                    var coreService = new CoreService();
+                    string result = coreService.ImportujXml(openFileDialog.FileName);
+                    StatusTextBlock.Text = result;
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     StatusTextBlock.Text = "Chyba při importu.";
                 }

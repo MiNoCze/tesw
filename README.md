@@ -23,7 +23,7 @@ Název modelu (string) Datum prodeje (datetime) Cena (double) DPH (double)
 
 Řešení bylo realizováno za asistence agenta Microsoft Copilot.
 
-Použité promty:
+Použité prompty:
 
 > Ze souboru input.xml vytvoř XSD schéma a ulož ho jako soubor input.xsd
 
@@ -56,10 +56,22 @@ Cena bez DPH | Cena s DPH
 
 ## CoreClassLibrary
 
-Obsahuje entity a databázový kontext.
+Obsahuje entity, databázový kontext, migrační skripty a byznys logiku.
+
+K vytvoření migračních skriptů, byly použity příkazy:
+
+~~~
+...\repos\tesw>dotnet ef migrations add InicialniMigrace --project CoreClassLibrary --startup-project TeswWpfApp
+Done. To undo this action, use 'ef migrations remove'
+
+...\repos\tesw>dotnet ef database update --project CoreClassLibrary --startup-project TeswWpfApp 
+~~~
 
 - https://learn.microsoft.com/cs-cz/ef/
 - https://www.itnetwork.cz/csharp/efc
+- https://learn.microsoft.com/cs-cz/ef/core/get-started/overview/first-app?tabs=netcore-cli
+- https://learn.microsoft.com/cs-cz/ef/core/miscellaneous/connection-strings?tabs=dotnet-core-cli
+- https://learn.microsoft.com/cs-cz/aspnet/core/fundamentals/configuration/?view=aspnetcore-10.0
 
 ## CoreTestProject
 

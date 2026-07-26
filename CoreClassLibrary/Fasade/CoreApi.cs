@@ -1,9 +1,9 @@
-﻿namespace CoreClassLibrary.Interfaces
+﻿namespace CoreClassLibrary.Fasade
 {
     /// <summary>
     /// Definuje rozhranní mezi frontendem a backendem.
     /// </summary>
-    internal interface CoreApi
+    public interface CoreApi
     {
         /// <summary>
         /// Pársuje XML, čistí specifické formáty (např. 500.000,- na 500000) a ukládá data.

@@ -1,22 +1,9 @@
-﻿using CoreClassLibrary.DbContexts;
-using CoreClassLibrary.Entities;
-using Microsoft.EntityFrameworkCore;
+﻿using CoreClassLibrary.Entities;
 
 namespace CoreTestProject.DbContexts
 {
-    public class ProdejDbContextTest
+    public class ProdejDbContextTest : AbstractTest
     {
-        // Pomocná metoda pro vytvoření čistého kontextu v paměti
-        private ProdejDbContext VytvorInMemoryContext()
-        {
-            var options = new DbContextOptionsBuilder<ProdejDbContext>()
-                // Unikátní název databáze zajistí izolaci jednotlivých testů
-                .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
-                .Options;
-
-            return new ProdejDbContext(options);
-        }
-
         [Fact]
         public void VytvoreniZnacky()
         {

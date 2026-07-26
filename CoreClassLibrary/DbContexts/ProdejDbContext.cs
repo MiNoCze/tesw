@@ -1,29 +1,17 @@
-﻿using Microsoft.EntityFrameworkCore;
-using CoreClassLibrary.Entities;
+﻿using CoreClassLibrary.Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace CoreClassLibrary.DbContexts
 {
     public class ProdejDbContext : DbContext
     {
-        public DbSet<Znacka> Znacky { get; set; }
-        public DbSet<Model> Modely { get; set; }
-        public DbSet<Datum> Data { get; set; }
-        public DbSet<Polozka> Polozky { get; set; }
+        public DbSet<Znacka> Znacky { get; set; } = null!;
+        public DbSet<Model> Modely { get; set; } = null!;
+        public DbSet<Datum> Data { get; set; } = null!;
+        public DbSet<Polozka> Polozky { get; set; } = null!;
 
-        public ProdejDbContext() : base()
+        public ProdejDbContext(DbContextOptions<ProdejDbContext> options) : base(options)
         {
-        }
-
-        public ProdejDbContext(DbContextOptions options) : base(options)
-        {
-        }
-
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            if (!optionsBuilder.IsConfigured)
-            {
-                optionsBuilder.UseSqlServer(@"Server=(localdb)\mssqllocaldb;Database=ProdejDatabase");
-            }
         }
     }
 }

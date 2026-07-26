@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CoreClassLibrary.Entities
 {
@@ -11,8 +12,10 @@ namespace CoreClassLibrary.Entities
 
         public int IdDatum { get; set; }
 
+        [Column(TypeName = "decimal(18,2)")]
         public decimal Cena { get; set; }
 
+        [Column(TypeName = "decimal(18,2)")]
         public decimal Dph { get; set; }
 
         public Model Model { get; set; } = new Model();

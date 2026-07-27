@@ -1,0 +1,41 @@
+﻿@startuml
+
+interface CoreApi {
+	+string ImportujXml(string filePath)
+	+List<StatistikaModeluDto> NactiVikendoveProdeje()
+}
+
+class CoreService {
+}
+
+class XmlImportService {
+	+string ImportujXml(string filePath)
+}
+
+class StatistikyService {
+	+List<StatistikaModeluDto> NactiVikendoveProdeje()
+}
+
+
+note top of CoreApi
+	Definuje rozhranní mezi frontendem a backendem.
+end note
+
+note right of CoreApi::ImportujXml
+	Pársuje XML, čistí specifické formáty (např. 500.000,- na 500000) 
+	a ukládá data. Vrací informační zprávu o průběhu importu.
+end note
+
+note right of CoreApi::NactiVikendoveProdeje
+	Pro každý model sečte celkovou cenu vozů prodaných o víkendu 
+	a vypočítá celkovou cenu s DPH.
+end note
+
+
+CoreApi <|.. CoreService
+
+CoreService ..> XmlImportService
+
+CoreService ..> StatistikyService
+
+@enduml

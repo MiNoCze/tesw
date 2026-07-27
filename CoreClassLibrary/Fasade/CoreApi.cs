@@ -1,4 +1,6 @@
-﻿namespace CoreClassLibrary.Fasade
+﻿using CoreClassLibrary.Dto;
+
+namespace CoreClassLibrary.Fasade
 {
     /// <summary>
     /// Definuje rozhranní mezi frontendem a backendem.
@@ -11,5 +13,11 @@
         /// <param name="filePath">Cesta k XML souboru.</param>
         /// <returns>Informační zpráva o průběhu importu.</returns>
         string ImportujXml(string filePath);
+
+        /// <summary>
+        /// Pro každý model sečte celkovou cenu vozů prodaných o víkendu a vypočítá celkovou cenu s DPH.
+        /// </summary>
+        /// <returns>Statistika jednotlivých modelů.</returns>
+        List<StatistikaModeluDto> NactiVikendoveProdeje();
     }
 }

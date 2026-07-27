@@ -1,4 +1,5 @@
 ﻿using CoreClassLibrary.DbContexts;
+using CoreClassLibrary.Dto;
 using CoreClassLibrary.Fasade;
 
 namespace CoreClassLibrary.Services
@@ -16,6 +17,12 @@ namespace CoreClassLibrary.Services
         {
             XmlImportService xmlImportService = new XmlImportService(context);
             return xmlImportService.ImportujXml(filePath);
+        }
+
+        public List<StatistikaModeluDto> NactiVikendoveProdeje()
+        {
+            StatistikyService statistikyService = new StatistikyService(context);
+            return statistikyService.NactiVikendoveProdeje();
         }
     }
 }

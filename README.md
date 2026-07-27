@@ -119,3 +119,5 @@ V historii repository na GitHub se vyskytují dva autoři.
 "MiNoCze" byl použit pro přihlášení na GitHub a vytvoření repozitory "tesw".
 
 "mirno" byl již v minulosti vytvořen při instalaci nástroje Git na lokální počítač.
+
+Řešení bylo realizováno za asistence Microsoft Copilot a Google Gemini.

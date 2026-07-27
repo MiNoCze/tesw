@@ -6,6 +6,17 @@
 	-- | --
 	[ Vyberte XML soubor prodejů ] | "Žádný soubor nevybrán."
 	-- | --
+
+	Název modelu 
+	Cena bez DPH | Cena s DPH
+	-- | --
+	Škoda XXXXX 
+	000,00 | 000,00 
+	Škoda YYYYY 
+	000,00 | 000,00 
+	Škoda ZZZZZ 
+	-- | --
+
 	Stav: Připraven k importu.
 }
 

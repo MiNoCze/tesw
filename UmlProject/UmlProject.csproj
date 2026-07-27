@@ -41,6 +41,8 @@
     <None Include="Diagrams\Wireframe.mdpuml" />
     <None Include="Diagrams\Wireframe.pdf" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Compile Include="Project.cs" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

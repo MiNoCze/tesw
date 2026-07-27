@@ -30,12 +30,29 @@ namespace TeswWpfApp
                 {
                     string result = coreApi.ImportujXml(openFileDialog.FileName);
                     StatusTextBlock.Text = result;
+                    ObnovStatistiky();
                 }
                 catch (Exception ex)
                 {
+                    ListStatistiky.Items.Clear();
                     StatusTextBlock.Text = "Chyba při importu.";
                     MessageBox.Show($"Chyba při importu XML souboru: {ex.Message}", "Chyba", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
+            }
+        }
+
+        private void ObnovStatistiky()
+        {
+            try
+            {
+                var data = coreApi.NactiVikendoveProdeje();
+                ListStatistiky.ItemsSource = data;
+
+                StatusTextBlock.Text = $"Statistiky zobrazeny. Počet modelů: {data.Count}";
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Chyba při načítání statistik: {ex.Message}", "Chyba", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
     }

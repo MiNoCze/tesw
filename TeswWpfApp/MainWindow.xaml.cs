@@ -55,5 +55,10 @@ namespace TeswWpfApp
                 MessageBox.Show($"Chyba při načítání statistik: {ex.Message}", "Chyba", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            ObnovStatistiky();
+        }
     }
 }

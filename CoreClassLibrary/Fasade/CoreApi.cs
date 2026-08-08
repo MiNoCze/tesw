@@ -3,7 +3,7 @@
 namespace CoreClassLibrary.Fasade
 {
     /// <summary>
-    /// Definuje rozhranní mezi frontendem a backendem.
+    /// Definuje rozhraní mezi frontendem a backendem.
     /// </summary>
     public interface CoreApi
     {

@@ -1,0 +1,7 @@
+@TeswReactApp.Server_HostAddress = http://localhost:5125
+
+GET {{TeswReactApp.Server_HostAddress}}/api/importprodeju/
+Accept: application/json
+
+###
+

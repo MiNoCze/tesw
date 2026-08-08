@@ -5,20 +5,19 @@
 	Import prodejních dat z XML:
 	-- | --
 	[ Vyberte XML soubor prodejů ] | "Žádný soubor nevybrán."
-	-- | --
-
-	Název modelu 
+	.
+	Název modelu
 	Cena bez DPH | Cena s DPH
 	-- | --
-	Škoda XXXXX 
+	Škoda XXXXX
+	000,00 | 000,00
+	Škoda YYYYY
 	000,00 | 000,00 
-	Škoda YYYYY 
-	000,00 | 000,00 
-	Škoda ZZZZZ 
+	Škoda ZZZZZ
 	000,00 | 000,00 
 	-- | --
 
-	Stav: Připraven k importu.
+	Stav: Statistiky zobrazeny. Počet modelů: X | *
 }
 
 @endsalt

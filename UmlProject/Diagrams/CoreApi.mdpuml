@@ -18,7 +18,7 @@ class StatistikyService {
 
 
 note top of CoreApi
-	Definuje rozhranní mezi frontendem a backendem.
+	Definuje rozhraní mezi frontendem a backendem.
 end note
 
 note right of CoreApi::ImportujXml

@@ -79,7 +79,42 @@ Jednotkové testy využívající xUnit a In-Memory databázi.
 
 ## TeswWpfApp
 
-Uživatelské rozhraní pro výběr souboru a zobrazení stavu.
+Uživatelské rozhraní pro výběr souboru a zobrazení stavu využívající WPF.
+
+## TeswReactApp
+
+Složka obsahuje dva projekty. 
+
+### teswreactapp.client
+Projekt pro generování uživatelského rozhraní využívající React.  
+
+### TeswReactApp.Server
+ASP.NET Core Web API, které poskytuje data pro klienta React aplikace.
+
+### Instalace
+> Je potřeba nainstalovat *Node.js* a *npm*, aby bylo možné spustit React aplikaci.  
+
+Nainstalované verze *Node.js* a *npm* lze ověřit příkazy:
+~~~
+npm -v
+11.17.0
+
+node -v
+v24.19.0
+~~~
+
+### Spuštění
+
+> Pro spuštění z Visual Studia je potřeba nastavit, aby se spouštěly projekty *TeswReactApp.Server* a *teswreactapp.client* současně.  
+> Pravým tlačítkem myši klikněte na řešení v Průzkumníku řešení a vyberte Vlastnosti.
+> Ověřte, že nastavení projektu při spuštění je nastaveno na Více projektů a že akce pro oba projekty je nastavena na Spustit.
+
+- https://react.dev/
+- https://react.dev/learn/react-developer-tools
+- https://learn.microsoft.com/cs-cz/aspnet/core/client-side/spa/react?view=aspnetcore-10.0&tabs=visual-studio
+- https://docs.npmjs.com/downloading-and-installing-node-js-and-npm
+- https://learn.microsoft.com/cs-cz/visualstudio/javascript/tutorial-asp-net-core-with-react?view=visualstudio
+- https://vite.dev/
 
 ## UmlProject
 

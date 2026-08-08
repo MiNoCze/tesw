@@ -39,4 +39,9 @@ znacka ||--o{ model
 model ||--o{ polozka
 datum ||--o{ polozka
 
+' notes
+note right of polozka
+	Položka prodeje.
+end note
+
 @enduml

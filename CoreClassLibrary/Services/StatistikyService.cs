@@ -1,5 +1,6 @@
 ﻿using CoreClassLibrary.DbContexts;
 using CoreClassLibrary.Dto;
+using Microsoft.EntityFrameworkCore;
 
 namespace CoreClassLibrary.Services
 {
@@ -14,7 +15,7 @@ namespace CoreClassLibrary.Services
 
         public List<StatistikaModeluDto> NactiVikendoveProdeje()
         {
-            var statistiky = context.Polozky
+            var statistiky = context.Polozky.Include(p => p.Model).ThenInclude(m => m.Znacka).Include(p => p.Datum)
                 // Filtrujeme pouze položky prodané o víkendu.
                 .Where(p => p.Datum.Vikend)
 

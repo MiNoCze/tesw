@@ -6,6 +6,11 @@
   </Folder>
   <Project Path="CoreClassLibrary/CoreClassLibrary.csproj" />
   <Project Path="CoreTestProject/CoreTestProject.csproj" Id="e1310837-e96f-4d11-b0c5-a29aa7258a38" />
+  <Project Path="TeswReactApp/teswreactapp.client/teswreactapp.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="TeswReactApp/TeswReactApp.Server/TeswReactApp.Server.csproj" Id="02f0554b-c203-4d5f-952a-e99fe1a5a95a" />
   <Project Path="TeswWpfApp/TeswWpfApp.csproj" />
   <Project Path="UmlProject/UmlProject.csproj" Id="f92a21b0-b28b-42c7-9b94-2b0197ca5c02" />
 </Solution>

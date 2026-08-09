@@ -11,5 +11,16 @@ namespace CoreClassLibrary.Entities
         public string Nazev { get; set; } = string.Empty;
 
         public ICollection<Model> Modely { get; set; } = new List<Model>();
+
+        public override bool Equals(object? obj)
+        {
+            return obj is Znacka znacka &&
+                   Id == znacka.Id;
+        }
+
+        public override int GetHashCode()
+        {
+            return HashCode.Combine(Id);
+        }
     }
 }

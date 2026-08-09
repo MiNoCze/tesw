@@ -14,12 +14,19 @@ body {
     background-color: #ffffff;
 }
 
-.thBottom {
+.informacni-zprava {
+    color: #000000;
+    background-color: #f0f0f0;
+    text-align: left;
+    padding: 5px;
+}
+
+.thSplitter {
     border-bottom: 1px dashed #000000;
     font-weight: initial;
 }
 
-.tdModel {
+.tdLabel {
     text-align: left;
     font-weight: bold;
 }

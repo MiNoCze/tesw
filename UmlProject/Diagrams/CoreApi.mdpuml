@@ -1,35 +1,77 @@
 ﻿@startuml
 
-interface CoreApi {
-	+string ImportujXml(string filePath)
-	+List<StatistikaModeluDto> NactiVikendoveProdeje()
+package CoreClassLibrary <<Frame>> {
+
+	interface CoreApi {
+		+string ImportujXml(string filePath)
+		+List<StatistikaModeluDto> NactiVikendoveProdeje()
+	}
+
+	class CoreService {
+	}
+
+	class XmlImportService {
+		+string ImportujXml(string filePath)
+	}
+
+	class StatistikyService {
+		+List<StatistikaModeluDto> NactiVikendoveProdeje()
+	}
+
+
+	note top of CoreApi
+		Definuje rozhraní mezi frontendem a backendem.
+	end note
+
+	note right of CoreApi::ImportujXml
+		Pársuje XML, čistí specifické formáty (např. 500.000,- na 500000) 
+		a ukládá data. Vrací informační zprávu o průběhu importu.
+	end note
+
+	note right of CoreApi::NactiVikendoveProdeje
+		Pro každý model sečte celkovou cenu vozů prodaných o víkendu 
+		a vypočítá celkovou cenu s DPH.
+	end note
+
 }
 
-class CoreService {
+package TeswWpfApp <<Frame>> {
+
+	class App {
+		+ App()
+	}
+
+
+	note top of App
+		Zpřístupňuje službu 
+		pomocí Dependency Injection.
+	end note
 }
 
-class XmlImportService {
-	+string ImportujXml(string filePath)
+package TeswReactApp.Server <<Frame>> {
+
+	class ImportProdejuController {
+		+string ImportujXml(string filePath)
+		+List<StatistikaModeluDto> NactiVikendoveProdeje()
+	}
+
+
+	note top of ImportProdejuController
+		Zpřístupňuje CoreApi pomocí REST API. 
+	end note
 }
 
-class StatistikyService {
-	+List<StatistikaModeluDto> NactiVikendoveProdeje()
+package teswreactapp.client <<Frame>> {
+
+	class ImportProdejnichDatPage {
+		+ void nactiVikendoveProdeje()
+	}
+
+
+	note top of ImportProdejnichDatPage
+		Volá CoreApi pomocí REST API.
+	end note
 }
-
-
-note top of CoreApi
-	Definuje rozhraní mezi frontendem a backendem.
-end note
-
-note right of CoreApi::ImportujXml
-	Pársuje XML, čistí specifické formáty (např. 500.000,- na 500000) 
-	a ukládá data. Vrací informační zprávu o průběhu importu.
-end note
-
-note right of CoreApi::NactiVikendoveProdeje
-	Pro každý model sečte celkovou cenu vozů prodaných o víkendu 
-	a vypočítá celkovou cenu s DPH.
-end note
 
 
 CoreApi <|.. CoreService
@@ -37,5 +79,11 @@ CoreApi <|.. CoreService
 CoreService ..> XmlImportService
 
 CoreService ..> StatistikyService
+
+App -> CoreService
+
+ImportProdejuController ..> CoreService
+
+ImportProdejnichDatPage ..> ImportProdejuController
 
 @enduml

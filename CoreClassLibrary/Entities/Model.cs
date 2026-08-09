@@ -15,5 +15,16 @@ namespace CoreClassLibrary.Entities
         public Znacka Znacka { get; set; } = new Znacka();
 
         public ICollection<Polozka> Polozky { get; set; } = new List<Polozka>();
+
+        public override bool Equals(object? obj)
+        {
+            return obj is Model model &&
+                   Id == model.Id;
+        }
+
+        public override int GetHashCode()
+        {
+            return HashCode.Combine(Id);
+        }
     }
 }

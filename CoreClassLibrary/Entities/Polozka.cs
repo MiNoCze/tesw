@@ -21,5 +21,16 @@ namespace CoreClassLibrary.Entities
         public Model Model { get; set; } = new Model();
 
         public Datum Datum { get; set; } = new Datum();
+
+        public override bool Equals(object? obj)
+        {
+            return obj is Polozka polozka &&
+                   Id == polozka.Id;
+        }
+
+        public override int GetHashCode()
+        {
+            return HashCode.Combine(Id);
+        }
     }
 }

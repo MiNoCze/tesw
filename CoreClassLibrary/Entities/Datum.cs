@@ -14,5 +14,16 @@ namespace CoreClassLibrary.Entities
         public bool Vikend { get; set; }
         
         public ICollection<Polozka> Polozky { get; set; } = new List<Polozka>();
+
+        public override bool Equals(object? obj)
+        {
+            return obj is Datum datum &&
+                   Id == datum.Id;
+        }
+
+        public override int GetHashCode()
+        {
+            return HashCode.Combine(Id);
+        }
     }
 }

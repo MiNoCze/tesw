@@ -5,13 +5,22 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace TeswReactApp.Server.Controllers
 {
+    /// <summary>
+    /// Zpřístupňuje CoreApi pomocí OpenApi. Metody vrací data ve formátu JSON.
+    /// </summary>
     [ApiController]
     [Route("api/[controller]")]
     public class ImportProdejuController : ControllerBase
     {
+        private readonly ProdejDbContext context;
+
+        public ImportProdejuController(ProdejDbContext dbContext)
+        {
+            context = dbContext;
+        }
+
         public string ImportujXml(string filePath)
         {
-            ProdejDbContext context = new ProdejDbContext();
             CoreService coreService = new CoreService(context);
             return coreService.ImportujXml(filePath);
         }
@@ -21,7 +30,6 @@ namespace TeswReactApp.Server.Controllers
         [ResponseCache(NoStore = true)]
         public IEnumerable<StatistikaModeluDto> NactiVikendoveProdeje()
         {
-            ProdejDbContext context = new ProdejDbContext();
             CoreService coreService = new CoreService(context);
             List<StatistikaModeluDto> statistikaModeluDtoList = coreService.NactiVikendoveProdeje();
             return statistikaModeluDtoList;

@@ -105,16 +105,21 @@ v24.19.0
 
 ### Spuštění
 
+Předpokládá se existence **databáze**, jejíž konfigurace je uvedena v souboru *appsettings.json* projektu *TeswReactApp.Server*.
+
 > Pro spuštění z Visual Studia je potřeba nastavit, aby se spouštěly projekty *TeswReactApp.Server* a *teswreactapp.client* současně.  
 > Pravým tlačítkem myši klikněte na řešení v Průzkumníku řešení a vyberte Vlastnosti.
 > Ověřte, že nastavení projektu při spuštění je nastaveno na Více projektů a že akce pro oba projekty je nastavena na Spustit.
 
+- <https://cs.wikipedia.org/wiki/React_(webov%C3%BD_framework)>
 - https://react.dev/
-- https://react.dev/learn/react-developer-tools
-- https://learn.microsoft.com/cs-cz/aspnet/core/client-side/spa/react?view=aspnetcore-10.0&tabs=visual-studio
 - https://docs.npmjs.com/downloading-and-installing-node-js-and-npm
 - https://learn.microsoft.com/cs-cz/visualstudio/javascript/tutorial-asp-net-core-with-react?view=visualstudio
+- https://learn.microsoft.com/cs-cz/aspnet/core/client-side/spa/react?view=aspnetcore-10.0&tabs=visual-studio
+- https://learn.microsoft.com/cs-cz/aspnet/core/fundamentals/openapi/overview?view=aspnetcore-10.0
+- https://react.dev/learn/react-developer-tools
 - https://vite.dev/
+- https://learn.microsoft.com/cs-cz/ef/core/dbcontext-configuration/
 
 ## UmlProject
 

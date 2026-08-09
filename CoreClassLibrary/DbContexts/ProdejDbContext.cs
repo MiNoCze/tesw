@@ -10,20 +10,8 @@ namespace CoreClassLibrary.DbContexts
         public DbSet<Datum> Data { get; set; } = null!;
         public DbSet<Polozka> Polozky { get; set; } = null!;
 
-        public ProdejDbContext()
-        {
-        }
-
         public ProdejDbContext(DbContextOptions<ProdejDbContext> options) : base(options)
         {
-        }
-        
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            if (!optionsBuilder.IsConfigured)
-            {
-                optionsBuilder.UseSqlServer(@"Server=(localdb)\mssqllocaldb;Database=TeswWpfAppDb;TrustServerCertificate=True;");
-            }
         }
     }
 }

@@ -8,7 +8,7 @@ function XmlImporter({ onImported }) {
     };
 
     const importFile = async (e) => {
-        var zprava = "";
+        var zprava = "Vyberte soubor k importu.";
         if (fileSelected) {
             const formData = new FormData();
             formData.append("file", fileSelected);
@@ -26,8 +26,8 @@ function XmlImporter({ onImported }) {
             } catch (error) {
                 zprava = error.message;
             }
-            onImported(zprava);
         }
+        onImported(zprava);
     };
 
     return (

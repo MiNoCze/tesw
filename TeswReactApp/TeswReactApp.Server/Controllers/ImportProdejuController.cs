@@ -2,11 +2,12 @@
 using CoreClassLibrary.Dto;
 using CoreClassLibrary.Services;
 using Microsoft.AspNetCore.Mvc;
+using TeswReactApp.Server.Dto;
 
 namespace TeswReactApp.Server.Controllers
 {
     /// <summary>
-    /// Zpřístupňuje CoreApi pomocí OpenApi. Metody vrací data ve formátu JSON.
+    /// Zpřístupňuje CoreApi pomocí REST API. Metody vrací data ve formátu JSON.
     /// </summary>
     [ApiController]
     [Route("api/[controller]")]
@@ -19,10 +20,19 @@ namespace TeswReactApp.Server.Controllers
             context = dbContext;
         }
 
-        public string ImportujXml(string filePath)
+        [HttpPost]
+        [Route("importujxml")]
+        [Produces("application/json")]
+        public Message ImportujXml([FromForm] IFormFile file)
         {
-            CoreService coreService = new CoreService(context);
-            return coreService.ImportujXml(filePath);
+            Message result = new Message();
+            using (var memoryStream = new MemoryStream())
+            {
+                file.CopyTo(memoryStream);
+                CoreService coreService = new CoreService(context);
+                result.Text = coreService.ImportujXml(memoryStream);
+            }
+            return result;
         }
 
         [HttpGet]

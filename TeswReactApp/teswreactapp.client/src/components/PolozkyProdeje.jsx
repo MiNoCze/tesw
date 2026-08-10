@@ -1,6 +1,9 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 
 function PolozkyProdeje({ polozky }) {
+    const formatter = new Intl.NumberFormat(undefined, {
+        useGrouping: true,
+    });
     const contents = polozky === undefined || polozky.length === 0
         ?   <tr><td colSpan={2}>Žádné položky.</td></tr>
         :   polozky.map((polozka, index) => (
@@ -9,8 +12,8 @@ function PolozkyProdeje({ polozky }) {
                     <td colSpan={2} className="tdLabel">{polozka.vyrobceNazev} {polozka.modelNazev}</td>
                 </tr>
                 <tr>
-                    <td>{polozka.bezDph}</td>
-                    <td>{polozka.vcetneDph}</td>
+                    <td>{formatter.format(polozka.bezDph)}</td>
+                    <td>{formatter.format(polozka.vcetneDph)}</td>
                 </tr>
             </React.Fragment>
             ))

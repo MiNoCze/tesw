@@ -13,10 +13,10 @@ namespace CoreClassLibrary.Services
             context = dbContext;
         }
 
-        public string ImportujXml(string filePath)
+        public string ImportujXml(Stream stream)
         {
             XmlImportService xmlImportService = new XmlImportService(context);
-            return xmlImportService.ImportujXml(filePath);
+            return xmlImportService.ImportujXml(stream);
         }
 
         public List<StatistikaModeluDto> NactiVikendoveProdeje()

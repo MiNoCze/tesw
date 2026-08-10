@@ -1,5 +1,4 @@
-﻿using CoreClassLibrary.DbContexts;
-using CoreClassLibrary.Services;
+﻿using CoreClassLibrary.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace CoreTestProject.Services
@@ -26,9 +25,15 @@ namespace CoreTestProject.Services
             string tempPath = Path.GetTempFileName();
             File.WriteAllText(tempPath, xmlObsah);
 
+            string result;
             using var context = VytvorInMemoryContext();
-            var service = new CoreService(context);
-            string result = service.ImportujXml(tempPath);
+            using (MemoryStream memoryStream = new MemoryStream())
+            {
+                using FileStream fileStream = new(tempPath, FileMode.Open, FileAccess.Read);
+                fileStream.CopyTo(memoryStream);
+                var service = new CoreService(context);
+                result = service.ImportujXml(memoryStream);
+            }
 
             // Assert
             var polozka = context.Polozky.Include(p => p.Model).ThenInclude(m => m.Znacka).Include(p => p.Datum).FirstOrDefault();

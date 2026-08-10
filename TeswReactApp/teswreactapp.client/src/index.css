@@ -19,6 +19,7 @@ body {
     background-color: #f0f0f0;
     text-align: left;
     padding: 5px;
+    margin-bottom: 5px;
 }
 
 .thSplitter {
@@ -29,4 +30,8 @@ body {
 .tdLabel {
     text-align: left;
     font-weight: bold;
+}
+
+.souborovy-importer {
+    text-align: left;
 }

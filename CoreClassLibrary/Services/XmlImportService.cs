@@ -1,7 +1,5 @@
 ﻿using CoreClassLibrary.DbContexts;
 using CoreClassLibrary.Entities;
-using System;
-using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 using System.Xml.Linq;
@@ -17,12 +15,25 @@ namespace CoreClassLibrary.Services
             context = dbContext;
         }
 
-        public string ImportujXml(string filePath)
+        public string ImportujXml(Stream stream)
         {
             StringBuilder messageBuilder = new StringBuilder();
 
+            // Před zavoláním XDocument.Load(stream) zajistit, že je stream na začátku.
+            if (stream.CanSeek)
+            {
+                stream.Seek(0, SeekOrigin.Begin);
+            }
+            if (stream.Length == 0)
+            {
+                throw new ArgumentException("Nahraný XML soubor je prázdný.");
+            }
+            if (stream.Length > 8388608)
+            {
+                throw new ArgumentException("Soubor nesmí být větší než 8 MB.");
+            }
             int cisloRadku = 0;
-            XDocument doc = XDocument.Load(filePath);
+            XDocument doc = XDocument.Load(stream);
             var polozkyNodes = doc.Descendants("polozka");
 
             foreach (var node in polozkyNodes)

@@ -18,9 +18,9 @@ builder.Services.AddOpenApi();
 builder.Services.AddOutputCache(options =>
 {
     options.AddBasePolicy(builder =>
-        builder.Expire(TimeSpan.FromSeconds(10)));
-    options.AddPolicy("Expire20", builder =>
-        builder.Expire(TimeSpan.FromSeconds(20)));
+        builder.Expire(TimeSpan.FromSeconds(30)));
+    options.AddPolicy("Expire60", builder =>
+        builder.Expire(TimeSpan.FromSeconds(60)));
 });
 
 

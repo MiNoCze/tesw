@@ -119,7 +119,9 @@ Předpokládá se existence **databáze**, jejíž konfigurace je uvedena v soub
 - https://learn.microsoft.com/cs-cz/aspnet/core/fundamentals/openapi/overview?view=aspnetcore-10.0
 - https://react.dev/learn/react-developer-tools
 - https://vite.dev/
+- https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
 - https://learn.microsoft.com/cs-cz/ef/core/dbcontext-configuration/
+- https://learn.microsoft.com/cs-cz/aspnet/web-api/overview/advanced/http-message-handlers
 
 ## UmlProject
 

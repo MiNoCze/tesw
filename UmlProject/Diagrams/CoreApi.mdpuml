@@ -3,19 +3,19 @@
 package CoreClassLibrary <<Frame>> {
 
 	interface CoreApi {
-		+string ImportujXml(string filePath)
-		+List<StatistikaModeluDto> NactiVikendoveProdeje()
+		+ string ImportujXml(Stream stream)
+		+ List<StatistikaModeluDto> NactiVikendoveProdeje()
 	}
 
 	class CoreService {
 	}
 
 	class XmlImportService {
-		+string ImportujXml(string filePath)
+		+ string ImportujXml(Stream stream)
 	}
 
 	class StatistikyService {
-		+List<StatistikaModeluDto> NactiVikendoveProdeje()
+		+ List<StatistikaModeluDto> NactiVikendoveProdeje()
 	}
 
 
@@ -37,13 +37,14 @@ package CoreClassLibrary <<Frame>> {
 
 package TeswWpfApp <<Frame>> {
 
-	class App {
-		+ App()
+	class MainWindow {
+		+ void VybratSouborButton_Click()
+		- void ObnovStatistiky()
 	}
 
 
-	note top of App
-		Zpřístupňuje službu 
+	note top of MainWindow
+		Volá CoreApi zpřístupněné
 		pomocí Dependency Injection.
 	end note
 }
@@ -51,8 +52,8 @@ package TeswWpfApp <<Frame>> {
 package TeswReactApp.Server <<Frame>> {
 
 	class ImportProdejuController {
-		+string ImportujXml(string filePath)
-		+List<StatistikaModeluDto> NactiVikendoveProdeje()
+		+ Message ImportujXml([FromForm] IFormFile file)
+		+ IEnumerable<StatistikaModeluDto> NactiVikendoveProdeje()
 	}
 
 
@@ -64,11 +65,12 @@ package TeswReactApp.Server <<Frame>> {
 package teswreactapp.client <<Frame>> {
 
 	class ImportProdejnichDatPage {
+		- XmlImporter
 		+ void nactiVikendoveProdeje()
 	}
 
 
-	note top of ImportProdejnichDatPage
+	note top of ImportProdejnichDatPage 
 		Volá CoreApi pomocí REST API.
 	end note
 }
@@ -80,7 +82,7 @@ CoreService ..> XmlImportService
 
 CoreService ..> StatistikyService
 
-App -> CoreService
+MainWindow -> CoreService
 
 ImportProdejuController ..> CoreService
 

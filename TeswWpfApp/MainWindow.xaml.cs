@@ -1,5 +1,6 @@
 ﻿using CoreClassLibrary.Fasade;
 using Microsoft.Win32;
+using System.IO;
 using System.Windows;
 
 namespace TeswWpfApp
@@ -28,8 +29,13 @@ namespace TeswWpfApp
                 StatusTextBlock.Text = "Zpracovávám data...";
                 try
                 {
-                    string result = coreApi.ImportujXml(openFileDialog.FileName);
-                    StatusTextBlock.Text = result;
+                    using (MemoryStream memoryStream = new MemoryStream())
+                    {
+                        using FileStream fileStream = new(openFileDialog.FileName, FileMode.Open, FileAccess.Read);
+                        fileStream.CopyTo(memoryStream);
+                        string result = coreApi.ImportujXml(memoryStream);
+                        StatusTextBlock.Text = result;
+                    }
                     ObnovStatistiky();
                 }
                 catch (Exception ex)

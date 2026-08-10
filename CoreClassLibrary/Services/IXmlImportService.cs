@@ -6,6 +6,6 @@ namespace CoreClassLibrary.Services
 {
     internal interface IXmlImportService
     {
-        string ImportujXml(string filePath);
+        string ImportujXml(Stream stream);
     }
 }

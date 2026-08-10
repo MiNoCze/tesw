@@ -50,6 +50,10 @@ export default defineConfig({
             '^/api/importprodeju': {
                 target,
                 secure: false
+            },
+            '^/api/importprodeju/importujxml': {
+                target,
+                secure: false
             }
         },
         port: parseInt(env.DEV_SERVER_PORT || '53710'),

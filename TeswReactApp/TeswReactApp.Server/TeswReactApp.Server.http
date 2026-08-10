@@ -1,7 +1,30 @@
 @TeswReactApp.Server_HostAddress = http://localhost:5125
 
+### Volání ImportProdejuController.NactiVikendoveProdeje (GET)
 GET {{TeswReactApp.Server_HostAddress}}/api/importprodeju/
 Accept: application/json
 
-###
+
+### Volání ImportProdejuController.ImportujXml (multipart/form-data - upload souboru)
+POST {{TeswReactApp.Server_HostAddress}}/api/importprodeju/importujxml HTTP/1.1
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="file"; filename="import.xml"
+Content-Type: application/xml
+
+<?xml version="1.0" encoding="utf-8"?>
+<prodej xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	   xsi:noNamespaceSchemaLocation="input.xsd">
+	<polozka>
+		<model>
+			<znacka>Škoda</znacka>
+			<nazev>Oktávia</nazev>
+		</model>
+		<datum>2.12.2010</datum>
+		<cena>500.000,-</cena>
+		<dph>20</dph>
+	</polozka>
+</prodej>
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
 
